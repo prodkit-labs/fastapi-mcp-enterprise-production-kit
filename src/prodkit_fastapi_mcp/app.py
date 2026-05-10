@@ -8,20 +8,22 @@ from .settings import get_settings
 
 try:
     from fastapi import Depends, FastAPI, Header
-    from pydantic import BaseModel
+    from pydantic import BaseModel, Field
 except ModuleNotFoundError:  # pragma: no cover
-    Depends = FastAPI = Header = BaseModel = None  # type: ignore[assignment]
+    Depends = FastAPI = Header = BaseModel = Field = None  # type: ignore[assignment]
 
 
 if BaseModel is not None:
 
     class TokenRequest(BaseModel):
         subject_id: str = "local-developer"
-        scopes: list[str] = ["account:read", "docs:search", "support:write"]
+        scopes: list[str] = Field(
+            default_factory=lambda: ["account:read", "docs:search", "support:write"]
+        )
 
     class ToolCallRequest(BaseModel):
-        payload: dict[str, Any] = {}
-        headers: dict[str, str] = {}
+        payload: dict[str, Any] = Field(default_factory=dict)
+        headers: dict[str, str] = Field(default_factory=dict)
 
 
 def create_app() -> Any:
