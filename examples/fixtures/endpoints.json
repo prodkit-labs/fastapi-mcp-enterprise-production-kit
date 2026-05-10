@@ -1,0 +1,17 @@
+[
+  {
+    "endpoint_id": "read_account_summary",
+    "required_scope": "account:read",
+    "deployment_mode": "same_app"
+  },
+  {
+    "endpoint_id": "search_internal_docs",
+    "required_scope": "docs:search",
+    "deployment_mode": "same_app"
+  },
+  {
+    "endpoint_id": "create_support_note",
+    "required_scope": "support:write",
+    "deployment_mode": "remote_mcp"
+  }
+]
